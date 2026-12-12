@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miss Kashefi's Class 🌊</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Comic Sans MS",Arial,sans-serif;color:#17405c;
+background:linear-gradient(180deg,#c9f1ff 0%,#9fe0f5 35%,#b9f0e3 70%,#fff4bd 100%);background-attachment:fixed}
+.wrap{max-width:620px;margin:0 auto;padding:16px 14px 40px}
+h1{margin:6px 0 2px;text-align:center;font-size:30px;color:#0b7fa8;text-shadow:0 2px 0 #fff}
+.sub{text-align:center;margin:0 0 12px;font-size:15px;color:#e0527f;font-weight:bold}
+.card{background:#fff;border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 6px 0 rgba(20,140,190,.22),0 10px 22px rgba(20,120,170,.16);border:3px solid #fff}
+.screen{display:none}
+button{font-family:inherit;cursor:pointer}
+.big{display:block;position:relative;width:100%;margin:10px 0;padding:15px 16px;border:0;border-radius:18px;color:#fff;font-size:20px;font-weight:bold;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.big small{display:block;font-size:13px;font-weight:normal;opacity:.95;margin-top:2px}
+.c1{background:#ff6fa5}.c2{background:#ffa31a}.c3{background:#1fb5a8}.c4{background:#4d8dff}.c5{background:#8e6bff}
+.ghost{background:#fff;color:#0b7fa8;border:3px solid #bfe6f5;box-shadow:0 4px 0 #bfe6f5;text-align:center;font-size:16px;padding:11px}
+.badge{position:absolute;right:12px;top:14px;background:rgba(255,255,255,.3);border-radius:12px;padding:3px 9px;font-size:14px}
+.top{display:flex;justify-content:space-between;font-weight:bold;font-size:15px;color:#0b7fa8}
+.barbg{height:12px;border-radius:8px;background:#dff4fb;margin:8px 0 10px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff6fa5,#ffa31a,#1fb5a8);border-radius:8px;transition:width .3s}
+.lbl{font-size:14px;font-weight:bold;color:#e0527f;margin-bottom:6px}
+.q{font-size:23px;line-height:1.4;margin:8px 0 12px;font-weight:bold}
+.opt{display:block;width:100%;margin:8px 0;padding:13px 14px;border-radius:16px;border:3px solid #cdeaf6;background:#f3fbff;color:#17405c;font-size:19px;font-weight:bold;text-align:left}
+.opt.good{background:#d9f8df;border-color:#3cc468}.opt.bad{background:#ffe0e0;border-color:#ef6f6c}
+.fb{display:none;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:17px;line-height:1.4}
+.fb.good{display:block;background:#e5fbe9;color:#1c7a36}.fb.bad{display:block;background:#ffe9e9;color:#a4262c}
+.act{display:block;width:100%;padding:14px;border:0;border-radius:16px;background:#ff6fa5;color:#fff;font-size:19px;font-weight:bold;margin-top:8px;box-shadow:0 5px 0 #c2417a}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.emoji{font-size:70px;text-align:center;margin:2px 0}
+.pattern{font-size:30px;letter-spacing:3px;text-align:center;margin:6px 0 12px;font-weight:bold;color:#4d8dff}
+input[type=text]{width:100%;padding:13px;border-radius:16px;border:3px solid #bfe6f5;font-size:24px;text-align:center;font-family:inherit;color:#17405c;margin-top:10px}
+input[type=text]:focus{outline:none;border-color:#ff6fa5}
+.combo{margin-top:6px;font-weight:bold;color:#ff7a00}
+.end{text-align:center}.end .stars{font-size:44px}.end .msg{font-size:22px;font-weight:bold;margin:6px 0 12px}
+.lw{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:2px dashed #cdeaf6}
+.lw:last-of-type{border-bottom:0}
+.lw .e{font-size:34px;width:46px;text-align:center}
+.lw .t{flex:1;font-size:16px;line-height:1.3}.lw .t b{font-size:21px;color:#0b7fa8}
+.lw button{border:0;border-radius:12px;background:#ffa31a;color:#fff;font-size:20px;padding:8px 12px}
+.fall{position:fixed;top:-40px;font-size:28px;z-index:99;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
+.hint{font-size:13px;text-align:center;color:#0b7fa8;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Miss Kashefi's Class 🌊</h1>
+<p class="sub">🔬 Float or Sink? Let's wonder! 🚣‍♀️</p>
+
+<div id="menu" class="screen">
+  <div class="card">
+    <button class="big c4" id="learnbtn">📖 Learn the Words<small>See each word, its meaning and hear it</small></button>
+    <button class="big c3" data-mode="mean"><span class="badge" id="bd-mean"></span>🔬 Word Meanings<small>Match the words with their meanings</small></button>
+    <button class="big c2" data-mode="spell"><span class="badge" id="bd-spell"></span>🎧 Dictation<small>Listen and write the word</small></button>
+    <button class="big c1" data-mode="mix"><span class="badge" id="bd-mix"></span>🌈 Mix It Up!<small>Meanings and dictation together</small></button>
+  </div>
+</div>
+
+<div id="learn" class="screen"><div class="card">
+  <div class="q" style="text-align:center">📖 Our Science Words</div>
+  <div id="learnlist"></div>
+  <button id="learnback" class="big ghost">⬅ Back</button>
+</div></div>
+
+<div id="quiz" class="screen"><div class="card">
+  <div class="top"><span id="qprog"></span><span id="qscore"></span></div>
+  <div class="barbg"><div id="qbar" class="bar"></div></div>
+  <div class="lbl" id="qlbl"></div>
+  <div id="qemoji" class="emoji"></div>
+  <div id="qtext" class="q"></div>
+  <div id="qopts"></div>
+  <div id="qfb" class="fb"></div>
+  <button id="qnext" class="act" style="display:none">Next ➜</button>
+  <button id="qmenu" class="big ghost">🏠 Menu</button>
+</div></div>
+
+<div id="game" class="screen"><div class="card">
+  <div class="top"><span id="prog"></span><span id="score"></span></div>
+  <div class="barbg"><div id="bar" class="bar"></div></div>
+  <div class="lbl" id="roundlabel">🎧 Listen and write the word</div>
+  <div id="emoji" class="emoji"></div>
+  <div id="pattern" class="pattern"></div>
+  <div class="row"><button id="listen" class="big c3" style="margin:0;text-align:center">🔊 Word</button><button id="listens" class="big c4" style="margin:0;text-align:center">🔊 Sentence</button></div>
+  <button id="hintb" class="big ghost" style="margin-top:10px">💡 Show first letter</button>
+  <input id="ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here ✏️">
+  <div id="gfb" class="fb"></div>
+  <button id="act" class="act">Check ✓</button>
+  <button id="gmenu" class="big ghost">🏠 Menu</button>
+</div></div>
+
+<div id="end" class="screen"><div class="card end">
+  <div id="stars" class="stars"></div>
+  <div id="emsg" class="msg"></div>
+  <div id="escore" style="font-size:20px;margin-bottom:10px"></div>
+  <button id="retry" class="big c1" style="text-align:center;display:none">🔁 Practice my mistakes</button>
+  <button id="again" class="big c3" style="text-align:center">🎲 Play again</button>
+  <button id="emenu" class="big ghost">🏠 Menu</button>
+</div></div>
+</div>
+
+<script>
+/* [word, meaning, emoji, example sentence] */
+var W=[
+["wonder","to want to know about something","🤔","Do you ever wonder why some things float and some things sink?"],
+["float","to stay on top of water","🛟","Big boats float on lakes and oceans."],
+["sink","to go down to the bottom of water","⚓","The orange sinks."],
+["scientist","a person who studies how things work by asking questions and doing tests","🧑‍🔬","When you wonder, you are beginning to think like a scientist."],
+["defining","saying clearly what something is","📝","In science, thinking of a question is called defining a problem."],
+["problem","in science, a question you want to answer","❓","In science, thinking of a question is called defining a problem."],
+["lakes","big areas of water with land all around them","🏞️","Boats and birds also float on lakes."],
+["oceans","very, very big areas of salty water","🌊","Big boats float on lakes and oceans."],
+["boats","small ships that carry people on water","⛵","You know that boats float on the ocean."],
+["soak up","to take in water, like a sponge","🧽","Clothes soak up water, then sink."]
+].map(function(r){return {w:r[0],m:r[1],e:r[2],s:r[3]}});
+
+var PRAISE=["Amazing! 🌟","Super job! 💖","You're a star! ⭐","Brilliant! 🌈","Wow, perfect! 🐬","Fantastic! 🎀","Great thinking! 🧠✨","Yes! You got it! 🍭","Awesome! 🎈","Superstar scientist! 🔬"];
+var OOPS=["Almost! 🌸","Good try! 💪","Next time! 🌈","Keep going! ✨","Not yet, but you can do it! 💖"];
+var $=function(i){return document.getElementById(i)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function show(id){['menu','learn','quiz','game','end'].forEach(function(x){$(x).style.display=x===id?'block':'none'});if(id==='menu')refresh();window.scrollTo(0,0)}
+function norm(s){return s.toLowerCase().replace(/[^a-z]/g,'')}
+function confetti(){var e=['⭐','🎉','🌈','✨','💖','🐬','🎀','🫧','🐠','🌸'];
+  for(var i=0;i<22;i++){var s=document.createElement('span');s.className='fall';s.textContent=rnd(e);
+    s.style.left=Math.random()*95+'vw';s.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(s);
+    setTimeout(function(x){return function(){x.remove()}}(s),3200)}}
+function speak(t,rate){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate||.8;
+  var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});if(v.length)u.voice=v[0];speechSynthesis.speak(u)}
+
+/* progress (this device only) */
+var PKEY='missKashefiClass_v1',PROG={};
+try{PROG=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){PROG={}}
+function refresh(){['mean','spell','mix'].forEach(function(m){var p=PROG[m];$('bd-'+m).textContent=p?((p.best/p.total>=.9?'🌟':'✅')+' '+p.best+'/'+p.total):'○ new'})}
+function record(){if(round>1)return;var p=PROG[mode]||{best:0,total:0};if(!p.total||score/pool.length>p.best/p.total){p.best=score;p.total=pool.length}PROG[mode]=p;try{localStorage.setItem(PKEY,JSON.stringify(PROG))}catch(e){}}
+
+var mode='mean',pool=[],idx=0,wrong=[],score=0,streak=0,answered=false,round=1,lastRestart=null,cq=null;
+function streakMsg(){return streak>=3?'<div class="combo">🔥 '+streak+' in a row!</div>':''}
+function good(el,x){streak++;score++;el.className='fb good';el.innerHTML='<b>'+rnd(PRAISE)+'</b>'+(x?'<br>'+x:'')+streakMsg();confetti()}
+function bad(el,x){streak=0;el.className='fb bad';el.innerHTML='<b>'+rnd(OOPS)+'</b>'+(x?'<br>'+x:'')}
+
+/* items: {k:'m1'|'m2'|'sp', o:word} */
+function makeItems(m){
+  var base=shuffle(W),items=[];
+  if(m==='mean')base.forEach(function(o,i){items.push({k:i%2?'m2':'m1',o:o})});
+  else if(m==='spell')base.forEach(function(o){items.push({k:'sp',o:o})});
+  else{shuffle(W).slice(0,5).forEach(function(o,i){items.push({k:i%2?'m2':'m1',o:o})});shuffle(W).slice(0,5).forEach(function(o){items.push({k:'sp',o:o})});items=shuffle(items)}
+  return items;
+}
+function run(items,r){round=r;pool=r>1?shuffle(items):items;idx=0;wrong=[];score=0;streak=0;next()}
+function next(){var k=pool[idx].k;k==='sp'?loadS():loadQ()}
+
+/* meaning quiz */
+function loadQ(){
+  show('quiz');answered=false;var it=pool[idx],o=it.o;
+  var others=shuffle(W.filter(function(x){return x!==o})).slice(0,3);
+  if(it.k==='m1'){cq={lbl:'🔬 What does it mean?',e:o.e,q:'<span style="color:#e0527f">'+o.w+'</span>',opts:shuffle([o.m].concat(others.map(function(x){return x.m}))),ans:o.m}}
+  else{cq={lbl:'🔬 Which word fits the meaning?',e:'',q:'“'+o.m+'”',opts:shuffle([o.w].concat(others.map(function(x){return x.w}))),ans:o.w}}
+  $('qprog').textContent='Question '+(idx+1)+' of '+pool.length;$('qscore').textContent='⭐ '+score;$('qbar').style.width=(idx/pool.length*100)+'%';
+  $('qlbl').textContent=(round>1?'💪 Practice round — ':'')+cq.lbl;$('qemoji').textContent=cq.e;$('qtext').innerHTML=cq.q;
+  var box=$('qopts');box.innerHTML='';
+  cq.opts.forEach(function(t){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pick(b,t)};box.appendChild(b)});
+  $('qfb').className='fb';$('qnext').style.display='none';
+}
+function pick(btn,t){
+  if(answered)return;answered=true;var o=pool[idx].o;
+  Array.prototype.forEach.call($('qopts').children,function(b){if(b.textContent===cq.ans)b.className='opt good'});
+  var info='<b>'+o.w+'</b> = '+o.m;
+  if(t===cq.ans)good($('qfb'),info);else{btn.className='opt bad';bad($('qfb'),info);wrong.push(pool[idx])}
+  $('qscore').textContent='⭐ '+score;$('qnext').textContent=idx+1<pool.length?'Next ➜':'Finish 🎉';$('qnext').style.display='block';
+}
+$('qnext').onclick=function(){if(!answered)return;idx++;idx>=pool.length?finish():next()};
+
+/* dictation */
+function pat(w,first){return w.split(' ').map(function(p,i){return p.split('').map(function(c,j){return first&&i===0&&j===0?c.toUpperCase():'_'}).join(' ')}).join('   ')}
+function loadS(){
+  show('game');answered=false;var o=pool[idx].o;
+  $('prog').textContent='Word '+(idx+1)+' of '+pool.length;$('score').textContent='⭐ '+score;$('bar').style.width=(idx/pool.length*100)+'%';
+  $('roundlabel').textContent=round>1?'💪 Practice round — listen and write':'🎧 Listen and write the word';
+  $('emoji').textContent=o.e;$('pattern').textContent=pat(o.w,false);$('ans').value='';$('ans').disabled=false;$('gfb').className='fb';
+  $('act').textContent='Check ✓';$('hintb').style.display='block';
+  setTimeout(function(){speak(o.w);$('ans').focus()},250);
+}
+function checkS(){
+  var o=pool[idx].o,v=$('ans').value;if(!norm(v))return;
+  answered=true;$('ans').disabled=true;$('hintb').style.display='none';$('pattern').textContent=o.w.split('').join(' ');
+  if(norm(v)===norm(o.w))good($('gfb'),'<b>'+o.w+'</b> — '+o.s);else{bad($('gfb'),'The word is <b>'+o.w+'</b>.<br>'+o.s);wrong.push(pool[idx])}
+  $('score').textContent='⭐ '+score;$('act').textContent=idx+1<pool.length?'Next ➜':'Finish 🎉';
+}
+$('act').onclick=function(){if(answered){idx++;idx>=pool.length?finish():next()}else checkS()};
+$('listen').onclick=function(){speak(pool[idx].o.w)};
+$('listens').onclick=function(){speak(pool[idx].o.s,.85)};
+$('hintb').onclick=function(){if(answered)return;$('pattern').textContent=pat(pool[idx].o.w,true);$('ans').focus()};
+
+/* end / menu */
+function finish(){
+  record();show('end');var n=pool.length,p=score/n;
+  $('stars').textContent=p>=.9?'🌟🌟🌟':p>=.6?'🌟🌟':'🌟';
+  $('emsg').textContent=p>=.9?'Superstar scientists! 🐬🎉':p>=.6?'Great work! 🌈':'Good try! Let\'s practice! 💖';
+  $('escore').textContent='You got '+score+' out of '+n+' ⭐';$('retry').style.display=wrong.length?'block':'none';if(p>=.6)confetti();
+}
+function launch(m){mode=m;lastRestart=function(){run(makeItems(m),1)};lastRestart()}
+document.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){launch(b.getAttribute('data-mode'))}});
+$('learnbtn').onclick=function(){
+  var h='';W.forEach(function(o,i){h+='<div class="lw"><div class="e">'+o.e+'</div><div class="t"><b>'+o.w+'</b><br>'+o.m+'</div><button data-i="'+i+'">🔊</button></div>'});
+  $('learnlist').innerHTML=h;
+  Array.prototype.forEach.call($('learnlist').querySelectorAll('button'),function(b){b.onclick=function(){speak(W[+b.getAttribute('data-i')].w)}});
+  show('learn');
+};
+$('learnback').onclick=function(){show('menu')};
+['qmenu','gmenu','emenu'].forEach(function(i){$(i).onclick=function(){if(window.speechSynthesis)speechSynthesis.cancel();show('menu')}});
+$('retry').onclick=function(){var w=wrong.slice();run(w,round+1)};
+$('again').onclick=function(){if(lastRestart)lastRestart()};
+document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;
+  if($('game').style.display==='block'){e.preventDefault();$('act').click()}
+  else if($('quiz').style.display==='block'&&answered){e.preventDefault();$('qnext').click()}});
+if(window.speechSynthesis)speechSynthesis.getVoices();
+show('menu');
+</script>
+</body>
+</html>
