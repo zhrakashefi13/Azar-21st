@@ -54,6 +54,8 @@ input[type=text]:focus{outline:none;border-color:#ff6fa5}
 
 <div id="menu" class="screen">
   <div class="card">
+    <input id="mname" type="text" autocomplete="off" maxlength="30" placeholder="Write your first name ✏️">
+    <div id="nmsg" class="fb">Please write your name first 🌸</div>
     <button class="big c4" id="learnbtn">📖 Learn the Words<small>See each word, its meaning and hear it</small></button>
     <button class="big c3" data-mode="mean"><span class="badge" id="bd-mean"></span>🔬 Word Meanings<small>Match the words with their meanings</small></button>
     <button class="big c2" data-mode="spell"><span class="badge" id="bd-spell"></span>🎧 Dictation<small>Listen and write the word</small></button>
@@ -144,10 +146,12 @@ function speak(t,rate){if(!window.speechSynthesis)return;speechSynthesis.cancel(
 /* progress (this device only) */
 var PKEY='missKashefiClass_v1',PROG={};
 try{PROG=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){PROG={}}
-function refresh(){['mean','spell','mix'].forEach(function(m){var p=PROG[m];$('bd-'+m).textContent=p?((p.best/p.total>=.9?'🌟':'✅')+' '+p.best+'/'+p.total):'○ new'})}
+function refresh(){$('mname').value=PROG.name||'';['mean','spell','mix'].forEach(function(m){var p=PROG[m];$('bd-'+m).textContent=p?((p.best/p.total>=.9?'🌟':'✅')+' '+p.best+'/'+p.total):'○ new'})}
 function record(){if(round>1)return;var p=PROG[mode]||{best:0,total:0};p.tries=(p.tries||0)+1;p.last=score;p.date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
   if(!p.total||score/pool.length>p.best/p.total){p.best=score;p.total=pool.length}PROG[mode]=p;
-  var miss=PROG.miss||{};pool.forEach(function(it){if(wrong.indexOf(it)>-1)miss[it.o.w]=1;else delete miss[it.o.w]});PROG.miss=miss;save()}
+  var miss=PROG.miss||{};pool.forEach(function(it){if(wrong.indexOf(it)>-1)miss[it.o.w]=1;else delete miss[it.o.w]});PROG.miss=miss;save();send()}
+var SHEET='https://script.google.com/macros/s/AKfycbz1VmPGga28z8u5ED8ukfUHAop4qmhZYgndBZnt6TSJj2sWIdp98jcqdDhlw1fVkFiZpg/exec';
+function send(){try{fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({name:PROG.name,game:mode,score:score,total:pool.length,missed:wrong.map(function(it){return it.o.w}).join(', ')})}).catch(function(){})}catch(e){}}
 function save(){try{localStorage.setItem(PKEY,JSON.stringify(PROG))}catch(e){}}
 function showProgress(){
   var names={mean:'🔬 Word Meanings',spell:'🎧 Dictation',mix:'🌈 Mix It Up!'},h='',done=0;
@@ -158,6 +162,7 @@ function showProgress(){
   if(done)h+='<div class="lbl">'+(miss.length?'💪 Words to practise: '+miss.join(', '):'🎉 No words to practise!')+'</div>';
   $('plist').innerHTML=h;$('pname').value=PROG.name||'';show('progress')}
 $('progbtn').onclick=showProgress;
+$('mname').oninput=function(){PROG.name=this.value;save()};
 $('pname').oninput=function(){PROG.name=this.value;save()};
 $('pback').onclick=function(){show('menu')};
 
@@ -226,7 +231,7 @@ function finish(){
   $('emsg').textContent=p>=.9?'Superstar scientists! 🐬🎉':p>=.6?'Great work! 🌈':'Good try! Let\'s practice! 💖';
   $('escore').textContent='You got '+score+' out of '+n+' ⭐';$('retry').style.display=wrong.length?'block':'none';if(p>=.6)confetti();
 }
-function launch(m){mode=m;lastRestart=function(){run(makeItems(m),1)};lastRestart()}
+function launch(m){if(!(PROG.name||'').trim()){$('nmsg').className='fb bad';$('mname').focus();return}$('nmsg').className='fb';mode=m;lastRestart=function(){run(makeItems(m),1)};lastRestart()}
 document.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){launch(b.getAttribute('data-mode'))}});
 $('learnbtn').onclick=function(){
   var h='';W.forEach(function(o,i){h+='<div class="lw"><div class="e">'+o.e+'</div><div class="t"><b>'+o.w+'</b><br>'+o.m+'</div><button data-i="'+i+'">🔊</button></div>'});
