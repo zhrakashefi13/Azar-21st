@@ -58,8 +58,17 @@ input[type=text]:focus{outline:none;border-color:#ff6fa5}
     <button class="big c3" data-mode="mean"><span class="badge" id="bd-mean"></span>🔬 Word Meanings<small>Match the words with their meanings</small></button>
     <button class="big c2" data-mode="spell"><span class="badge" id="bd-spell"></span>🎧 Dictation<small>Listen and write the word</small></button>
     <button class="big c1" data-mode="mix"><span class="badge" id="bd-mix"></span>🌈 Mix It Up!<small>Meanings and dictation together</small></button>
+    <button class="big c5" id="progbtn">📊 My Progress<small>See your stars and send them to Miss Kashefi</small></button>
   </div>
 </div>
+
+<div id="progress" class="screen"><div class="card">
+  <div class="q" style="text-align:center">📊 My Progress</div>
+  <input id="pname" type="text" autocomplete="off" placeholder="Write your name ✏️">
+  <div id="plist" style="margin:12px 0"></div>
+  <p class="hint">📸 Take a screenshot of this page and send it to Miss Kashefi!</p>
+  <button id="pback" class="big ghost">⬅ Back</button>
+</div></div>
 
 <div id="learn" class="screen"><div class="card">
   <div class="q" style="text-align:center">📖 Our Science Words</div>
@@ -123,7 +132,7 @@ var OOPS=["Almost! 🌸","Good try! 💪","Next time! 🌈","Keep going! ✨","N
 var $=function(i){return document.getElementById(i)};
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
-function show(id){['menu','learn','quiz','game','end'].forEach(function(x){$(x).style.display=x===id?'block':'none'});if(id==='menu')refresh();window.scrollTo(0,0)}
+function show(id){['menu','progress','learn','quiz','game','end'].forEach(function(x){$(x).style.display=x===id?'block':'none'});if(id==='menu')refresh();window.scrollTo(0,0)}
 function norm(s){return s.toLowerCase().replace(/[^a-z]/g,'')}
 function confetti(){var e=['⭐','🎉','🌈','✨','💖','🐬','🎀','🫧','🐠','🌸'];
   for(var i=0;i<22;i++){var s=document.createElement('span');s.className='fall';s.textContent=rnd(e);
@@ -136,7 +145,21 @@ function speak(t,rate){if(!window.speechSynthesis)return;speechSynthesis.cancel(
 var PKEY='missKashefiClass_v1',PROG={};
 try{PROG=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){PROG={}}
 function refresh(){['mean','spell','mix'].forEach(function(m){var p=PROG[m];$('bd-'+m).textContent=p?((p.best/p.total>=.9?'🌟':'✅')+' '+p.best+'/'+p.total):'○ new'})}
-function record(){if(round>1)return;var p=PROG[mode]||{best:0,total:0};if(!p.total||score/pool.length>p.best/p.total){p.best=score;p.total=pool.length}PROG[mode]=p;try{localStorage.setItem(PKEY,JSON.stringify(PROG))}catch(e){}}
+function record(){if(round>1)return;var p=PROG[mode]||{best:0,total:0};p.tries=(p.tries||0)+1;p.last=score;p.date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  if(!p.total||score/pool.length>p.best/p.total){p.best=score;p.total=pool.length}PROG[mode]=p;
+  var miss=PROG.miss||{};pool.forEach(function(it){if(wrong.indexOf(it)>-1)miss[it.o.w]=1;else delete miss[it.o.w]});PROG.miss=miss;save()}
+function save(){try{localStorage.setItem(PKEY,JSON.stringify(PROG))}catch(e){}}
+function showProgress(){
+  var names={mean:'🔬 Word Meanings',spell:'🎧 Dictation',mix:'🌈 Mix It Up!'},h='',done=0;
+  Object.keys(names).forEach(function(m){var p=PROG[m],pc=p?Math.round(p.best/p.total*100):0;if(p)done++;
+    h+='<div style="margin:12px 0"><div class="top"><span>'+names[m]+'</span><span>'+(p?p.best+'/'+p.total+(pc>=90?' 🌟':''):'not yet')+'</span></div><div class="barbg"><div class="bar" style="width:'+pc+'%"></div></div>'+(p&&p.tries?'<div style="font-size:13px">Played '+p.tries+' time(s) · last: '+p.last+' · '+p.date+'</div>':'')+'</div>'});
+  var miss=Object.keys(PROG.miss||{});
+  h+='<div class="lbl">✅ Games finished: '+done+' / 3</div>';
+  if(done)h+='<div class="lbl">'+(miss.length?'💪 Words to practise: '+miss.join(', '):'🎉 No words to practise!')+'</div>';
+  $('plist').innerHTML=h;$('pname').value=PROG.name||'';show('progress')}
+$('progbtn').onclick=showProgress;
+$('pname').oninput=function(){PROG.name=this.value;save()};
+$('pback').onclick=function(){show('menu')};
 
 var mode='mean',pool=[],idx=0,wrong=[],score=0,streak=0,answered=false,round=1,lastRestart=null,cq=null;
 function streakMsg(){return streak>=3?'<div class="combo">🔥 '+streak+' in a row!</div>':''}
